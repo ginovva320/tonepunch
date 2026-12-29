@@ -150,14 +150,14 @@ button[aria-pressed='true'], button[aria-pressed='true']:hover { background: var
 .hint { padding: 10px var(--pad) 0; color: #bcd6cb; font-size: 14px; }
 
 main {
-  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 30px clamp(28px, 4vw, 64px);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px;
   padding: 22px var(--pad) 70px;
 }
 .source > label, h2 { display: block; margin-bottom: 8px; font: 400 15px/1.2 var(--display); color: var(--paper); }
 .editor { display: grid; background: var(--green-deep); border-radius: 8px; }
 .editor:focus-within { outline: 3px solid var(--lamp); }
 .editor > * {
-  grid-area: 1 / 1; min-height: 116px; padding: 14px 16px; border: 0; margin: 0;
+  grid-area: 1 / 1; min-height: 82px; padding: 14px 16px; border: 0; margin: 0;
   font: 450 15px/1.75 var(--mono); font-stretch: 87.5%; letter-spacing: 0;
   white-space: pre-wrap; word-break: break-all; tab-size: 4;
 }
@@ -180,14 +180,14 @@ mark[data-active] { background: var(--lamp); color: var(--green-deep); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
 .shelf ul { list-style: none; padding: 0; margin-bottom: 26px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-.slip { position: relative; }
+.slip { position: relative; display: grid; }
 .slip > button:first-child {
-  display: block; width: 100%; padding: 9px 11px 8px; text-align: left; border-radius: 3px;
+  display: flex; flex-direction: column; justify-content: flex-start; width: 100%; padding: 9px 11px 8px; text-align: left; border-radius: 3px;
   background: var(--paper); color: var(--ink); transition: rotate .15s, translate .15s;
 }
 .slip > button:first-child:hover { background: #ffc6d2; rotate: -1.2deg; translate: 0 -2px; }
 .slip svg { display: block; width: 100%; height: 34px; fill: var(--green-deep); }
-.slip span { display: block; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.slip span { display: block; margin-top: 6px; overflow-wrap: anywhere; white-space: normal; font-size: 14px; line-height: 1.25; }
 .forget { position: absolute; right: 4px; bottom: 4px; min-height: 26px; width: 26px; padding: 0; background: var(--paper); color: var(--ink); font-size: 18px; line-height: 1; }
 .forget:hover:not(:disabled) { background: var(--ink); color: var(--chalk); }
 
@@ -196,7 +196,6 @@ mark[data-active] { background: var(--lamp); color: var(--green-deep); }
 .notice button { color: var(--chalk); }
 
 @media (max-width: 860px) {
-  main { grid-template-columns: minmax(0, 1fr); }
   .spring { display: none; }
   .hint span { display: none; }
   .roll { --leader: 92px; --keys: 44px; }

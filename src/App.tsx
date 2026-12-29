@@ -6,7 +6,7 @@ import {
   DENOMINATORS, FREQUENCIES, MAX_BPM, MAX_NAME, MIN_BPM, PITCHES, insertNote, noteLength, parse, pitchName, removeNote,
   replaceNote, tidy, timeline, withSettings, type Event, type Note, type Parsed,
 } from './rtttl'
-import { STARTERS, copy, initialText, linkTo, readTones, takeLinked, useToneText, writeTones } from './store'
+import { GAMES, STARTERS, copy, initialText, linkTo, readTones, takeLinked, useToneText, writeTones } from './store'
 
 const LETTER_STEPS: Record<string, number> = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 }
 // 16 and 32 don't fit on one key, so they use 6 and 3.
@@ -356,7 +356,11 @@ export function App() {
               </ul>
             </>
           )}
-          <h2>Start from one of these</h2>
+          <h2>Video games</h2>
+          <ul>
+            {GAMES.map((t) => <Slip key={t} text={t} onOpen={() => open(t, true)} />)}
+          </ul>
+          <h2>Classics and alerts</h2>
           <ul>
             {STARTERS.map((t) => <Slip key={t} text={t} onOpen={() => open(t, true)} />)}
           </ul>

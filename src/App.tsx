@@ -315,6 +315,8 @@ export function App() {
                       onClick={() => {
                         editor.current?.focus()
                         editor.current?.setSelectionRange(issue.start, issue.end)
+                        const at = tone.notes.findIndex((n) => n.start === issue.start && n.end === issue.end)
+                        select(at < 0 ? null : at)
                       }}
                     >
                       {issue.message}
